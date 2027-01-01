@@ -28,6 +28,11 @@ class WidescreenPlugin(octoprint.plugin.SettingsPlugin,
 	def get_template_configs(self):
 		return [dict(type="settings", custom_bindings=True)]
 
+	##~~ TemplatePlugin mixin
+
+	def is_template_autoescaped(self):
+		return True
+
 	##~~ Softwareupdate hook
 
 	def get_update_information(self):
@@ -42,13 +47,13 @@ class WidescreenPlugin(octoprint.plugin.SettingsPlugin,
 				repo="OctoPrint-WideScreen",
 				current=self._plugin_version,
                 stable_branch=dict(
-                    name="Stable", branch="master", comittish=["master"]
+                    name="Stable", branch="master", commitish=["master"]
                 ),
                 prerelease_branches=[
                     dict(
                         name="Release Candidate",
                         branch="rc",
-                        comittish=["rc", "master"],
+                        commitish=["rc", "master"],
                     )
                 ],
 
